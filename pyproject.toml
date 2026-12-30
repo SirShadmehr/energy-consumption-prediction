@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-consumption-prediction"
+version = "0.2.0"
+description = "Leakage-safe chronological building energy regression"
+requires-python = ">=3.10"
+dependencies = ["joblib>=1.3", "numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+energy-train = "energy_consumption.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
